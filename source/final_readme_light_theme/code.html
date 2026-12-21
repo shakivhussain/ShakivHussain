@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shakiv Husain — Senior Android Engineer (Light Theme)</title>
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-default: #d0d7de;
+      --border-muted: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --code-bg: #f1f5f9;
+      --link-color: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background-color: #f6f8fa;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .readme-container {
+      max-width: 896px;
+      margin: 0 auto;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 36px;
+    }
+
+    @media (max-width: 640px) {
+      .readme-container { padding: 20px 16px; }
+    }
+
+    .svg-block {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 4px;
+      margin: 8px 0 22px 0;
+      border-bottom: 1px solid var(--border-muted);
+      gap: 12px;
+    }
+
+    .nav-links a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-right: 20px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin: 40px 0 16px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .section-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .summary-copy {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .summary-copy strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Two-column Cards (Experience & Specializations) */
+    .grid-2col {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 14px 14px;
+      margin: -14px -14px 0 -14px;
+    }
+
+    .grid-2col td {
+      width: 50%;
+      vertical-align: top;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background-color: var(--bg-subtle);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2col {
+        border-spacing: 0 12px;
+        margin: 0;
+      }
+      .grid-2col td, .grid-2col tr {
+        display: block;
+        width: 100%;
+      }
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .exp-company {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-bullets {
+      margin: 8px 0 0 0;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 5px;
+    }
+
+    /* Horizontal Spotlight Cards (Production Apps & Personal Projects) */
+    .spotlight-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 18px;
+      margin: -10px 0 4px 0;
+    }
+
+    .spotlight-row td {
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-subtle);
+      padding: 18px;
+      vertical-align: middle;
+    }
+
+    .spotlight-row td:first-child {
+      width: 34%;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      padding: 12px;
+    }
+
+    .spotlight-row td:last-child {
+      width: 66%;
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+    }
+
+    @media (max-width: 680px) {
+      .spotlight-row td, .spotlight-row tr {
+        display: block;
+        width: 100% !important;
+      }
+      .spotlight-row td:first-child {
+        border-right: 1px solid var(--border-default);
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+      }
+      .spotlight-row td:last-child {
+        border-left: 1px solid var(--border-default);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        padding: 18px;
+      }
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .status-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      background-color: var(--bg-canvas);
+    }
+
+    .status-pill--mint {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .action-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .action-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-copy {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 0 12px 0;
+      line-height: 1.6;
+    }
+
+    .project-bullets {
+      margin: 0 0 14px 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .project-bullets li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background-color: var(--code-bg);
+      color: var(--text-primary);
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 0 5px 5px 0;
+    }
+
+    /* Categorized Expertise (10 categories in compact 2-col cards) */
+    .expertise-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .expertise-title::before {
+      content: "▪ ";
+      color: var(--accent);
+    }
+
+    .spec-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .spec-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .footer-bar {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .footer-bar a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-bar a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <article class="readme-container">
+    <!-- 1. Premium Hero Banner -->
+    <svg class="svg-block" viewBox="0 0 824 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shakiv Husain — Senior Android Engineer">
+      <rect width="824" height="232" rx="8" fill="#07101F"/>
+      <rect x="0.5" y="0.5" width="823" height="231" rx="7.5" stroke="#182946"/>
+      <circle cx="748" cy="116" r="118" stroke="#10223D" stroke-width="1"/>
+      <circle cx="748" cy="116" r="82" stroke="#152C4E" stroke-width="1"/>
+      <circle cx="748" cy="116" r="46" stroke="#34D399" stroke-opacity="0.3" stroke-width="1"/>
+      <circle cx="748" cy="116" r="5" fill="#34D399"/>
+      <rect x="40" y="44" width="4" height="144" rx="2" fill="#34D399"/>
+      <text x="64" y="96" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">Shakiv Husain</text>
+      <text x="64" y="130" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="0.2">Senior Android Engineer</text>
+      <text x="64" y="164" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Architecting offline-first mobile systems with Kotlin, Jetpack Compose &amp; Clean Architecture.</text>
+      <text x="64" y="188" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Mobile System Design  ·  Modular Android  ·  Production Scale</text>
+    </svg>
+
+    <!-- Contact Links Bar -->
+    <div class="nav-bar">
+      <div class="nav-links">
+        <a href="#linkedin">LinkedIn</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Email / Contact</a>
+      </div>
+      <div class="nav-meta">Kotlin · Jetpack Compose · Clean Architecture</div>
+    </div>
+
+    <!-- 2. Professional Impact Metrics -->
+    <svg class="svg-block" viewBox="0 0 824 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Professional Impact Metrics">
+      <rect width="824" height="68" rx="6" fill="#0B1526"/>
+      <rect x="0.5" y="0.5" width="823" height="67" rx="5.5" stroke="#1A2B49"/>
+      <line x1="274" y1="14" x2="274" y2="54" stroke="#1A2B49"/>
+      <line x1="549" y1="14" x2="549" y2="54" stroke="#1A2B49"/>
+      <text x="28" y="30" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">5+ Years</text>
+      <text x="28" y="48" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Production Android Engineering</text>
+      <text x="302" y="30" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">1M+ Downloads</text>
+      <text x="302" y="48" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Production Apps Shipped at Scale</text>
+      <text x="577" y="30" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">HiDubai &amp; Hood</text>
+      <text x="577" y="48" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Business &amp; Consumer Platforms</text>
+    </svg>
+
+    <!-- 3. Professional Summary -->
+    <h2>Professional Summary</h2>
+    <p class="summary-copy">
+      Senior Android Engineer with <strong>5+ years of experience</strong> building and scaling production Android applications reaching <strong>1M+ downloads</strong>. Specialized in Kotlin, Jetpack Compose, Clean Architecture, offline-first data synchronization, and mobile system design for high-reliability engineering teams.
+    </p>
+
+    <!-- 4. Professional Work Experience -->
+    <h2>Work Experience</h2>
+    <table class="grid-2col">
+      <tbody>
+        <tr>
+          <td>
+            <div class="exp-header">
+              <span class="exp-company">HiDubai</span>
+              <span class="exp-role">Senior Android Engineer</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Architected modular business and discovery features using Clean Architecture boundaries.</li>
+              <li>Led Jetpack Compose adoption and offline-resilient caching across core user journeys.</li>
+            </ul>
+          </td>
+          <td>
+            <div class="exp-header">
+              <span class="exp-company">Hood</span>
+              <span class="exp-role">Android Engineer</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Engineered real-time community feeds and reliable background synchronization pipelines.</li>
+              <li>Contributed to production stability and scalable architecture for apps reaching 1M+ downloads.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. Production Applications (Clearly Distinguished) -->
+    <h2>
+      <span>Production Applications</span>
+      <span class="section-tag">Commercial · Google Play</span>
+    </h2>
+    <table class="spotlight-table">
+      <tbody>
+        <tr class="spotlight-row">
+          <td>
+            <svg class="svg-block" viewBox="0 0 256 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HiDubai Business logo and screenshot placeholder">
+              <rect width="256" height="188" rx="6" fill="#07101F"/>
+              <!-- App Logo Placeholder (Top-Left Badge) -->
+              <rect x="14" y="14" width="42" height="42" rx="10" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.5"/>
+              <text x="35" y="34" text-anchor="middle" fill="#34D399" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">HB</text>
+              <text x="35" y="46" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="6">LOGO</text>
+              <!-- Android Screenshot Placeholder -->
+              <rect x="74" y="12" width="114" height="164" rx="14" fill="#0B1526" stroke="#243B61" stroke-width="1.5"/>
+              <rect x="113" y="19" width="36" height="3.5" rx="1.75" fill="#1E3254"/>
+              <rect x="82" y="29" width="98" height="138" rx="6" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+              <text x="131" y="88" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700">HiDubai Business</text>
+              <text x="131" y="103" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="7.5">APP SCREENSHOT</text>
+            </svg>
+          </td>
+          <td>
+            <div class="project-title-row">
+              <div class="project-title-left">
+                <span class="project-name">HiDubai Business</span>
+                <span class="status-pill status-pill--mint">Production</span>
+              </div>
+              <a class="action-link" href="#google-play-hidubai">Google Play &rarr;</a>
+            </div>
+            <p class="project-copy">
+              Commercial Android application enabling local businesses to manage profiles, analytics, and customer engagement across the HiDubai platform.
+            </p>
+            <ul class="project-bullets">
+              <li>Modularized feature delivery with Clean Architecture and Compose UI components</li>
+              <li>Offline-tolerant state synchronization and resilient network caching</li>
+            </ul>
+            <div>
+              <code>Kotlin</code><code>Jetpack Compose</code><code>Clean Architecture</code><code>Hilt</code><code>Retrofit</code>
+            </div>
+          </td>
+        </tr>
+        <tr class="spotlight-row">
+          <td>
+            <svg class="svg-block" viewBox="0 0 256 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hood logo and screenshot placeholder">
+              <rect width="256" height="188" rx="6" fill="#07101F"/>
+              <!-- App Logo Placeholder -->
+              <rect x="14" y="14" width="42" height="42" rx="10" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.5"/>
+              <text x="35" y="34" text-anchor="middle" fill="#34D399" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">HD</text>
+              <text x="35" y="46" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="6">LOGO</text>
+              <!-- Android Screenshot Placeholder -->
+              <rect x="74" y="12" width="114" height="164" rx="14" fill="#0B1526" stroke="#243B61" stroke-width="1.5"/>
+              <rect x="113" y="19" width="36" height="3.5" rx="1.75" fill="#1E3254"/>
+              <rect x="82" y="29" width="98" height="138" rx="6" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+              <text x="131" y="88" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700">Hood</text>
+              <text x="131" y="103" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="7.5">APP SCREENSHOT</text>
+            </svg>
+          </td>
+          <td>
+            <div class="project-title-row">
+              <div class="project-title-left">
+                <span class="project-name">Hood</span>
+                <span class="status-pill status-pill--mint">Production · 1M+ Downloads</span>
+              </div>
+              <a class="action-link" href="#google-play-hood">Google Play &rarr;</a>
+            </div>
+            <p class="project-copy">
+              High-scale consumer social and community platform built for responsive feed performance, real-time interactions, and reliable mobile delivery.
+            </p>
+            <ul class="project-bullets">
+              <li>Optimized feed rendering and reactive state pipelines with Coroutines &amp; Flow</li>
+              <li>Background task scheduling and local persistence for seamless user journeys</li>
+            </ul>
+            <div>
+              <code>Kotlin</code><code>Coroutines &amp; Flow</code><code>Room</code><code>WorkManager</code><code>MVVM</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. Personal Engineering Projects (Clearly Distinguished) -->
+    <h2>
+      <span>Personal Engineering Projects</span>
+      <span class="section-tag">Open Source · Architecture</span>
+    </h2>
+    <table class="spotlight-table">
+      <tbody>
+        <tr class="spotlight-row">
+          <td>
+            <svg class="svg-block" viewBox="0 0 256 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SyncNote logo and screenshot placeholder">
+              <rect width="256" height="188" rx="6" fill="#07101F"/>
+              <!-- App Logo Placeholder -->
+              <rect x="14" y="14" width="42" height="42" rx="10" fill="#0E1B30" stroke="#243B61"/>
+              <text x="35" y="34" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">SN</text>
+              <text x="35" y="46" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="6">LOGO</text>
+              <!-- Android Screenshot Placeholder -->
+              <rect x="74" y="12" width="114" height="164" rx="14" fill="#0B1526" stroke="#243B61" stroke-width="1.5"/>
+              <rect x="113" y="19" width="36" height="3.5" rx="1.75" fill="#1E3254"/>
+              <rect x="82" y="29" width="98" height="138" rx="6" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+              <text x="131" y="88" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700">SyncNote</text>
+              <text x="131" y="103" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="7.5">APP SCREENSHOT</text>
+            </svg>
+          </td>
+          <td>
+            <div class="project-title-row">
+              <div class="project-title-left">
+                <span class="project-name">SyncNote</span>
+                <span class="status-pill">Offline-First</span>
+              </div>
+              <a class="action-link" href="#repo-syncnote">Repository &rarr;</a>
+            </div>
+            <p class="project-copy">
+              Local-first note-taking client engineered around deterministic Room persistence, background delta sync, and conflict-safe state resolution.
+            </p>
+            <ul class="project-bullets">
+              <li>Single source-of-truth local database with reactive Flow state streams</li>
+              <li>Resilient WorkManager sync queues for intermittent connectivity</li>
+            </ul>
+            <div>
+              <code>Kotlin</code><code>Jetpack Compose</code><code>Room</code><code>WorkManager</code><code>Coroutines</code>
+            </div>
+          </td>
+        </tr>
+        <tr class="spotlight-row">
+          <td>
+            <svg class="svg-block" viewBox="0 0 256 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Finora logo and screenshot placeholder">
+              <rect width="256" height="188" rx="6" fill="#07101F"/>
+              <!-- App Logo Placeholder -->
+              <rect x="14" y="14" width="42" height="42" rx="10" fill="#0E1B30" stroke="#243B61"/>
+              <text x="35" y="34" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">FN</text>
+              <text x="35" y="46" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="6">LOGO</text>
+              <!-- Android Screenshot Placeholder -->
+              <rect x="74" y="12" width="114" height="164" rx="14" fill="#0B1526" stroke="#243B61" stroke-width="1.5"/>
+              <rect x="113" y="19" width="36" height="3.5" rx="1.75" fill="#1E3254"/>
+              <rect x="82" y="29" width="98" height="138" rx="6" fill="#0E1B30" stroke="#34D399" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+              <text x="131" y="84" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700">Finora</text>
+              <text x="131" y="99" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="7.5">APP SCREENSHOT</text>
+              <rect x="100" y="109" width="62" height="13" rx="3" fill="#0B2E2B" stroke="#34D399" stroke-opacity="0.45"/>
+              <text x="131" y="118" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600">IN DEVELOPMENT</text>
+            </svg>
+          </td>
+          <td>
+            <div class="project-title-row">
+              <div class="project-title-left">
+                <span class="project-name">Finora</span>
+                <span class="status-pill status-pill--mint">In Development</span>
+              </div>
+              <a class="action-link" href="#repo-finora">Repository &rarr;</a>
+            </div>
+            <p class="project-copy">
+              Modular personal finance system enforcing strict Clean Architecture boundaries, unidirectional MVI state, and encrypted local-first ledger storage.
+            </p>
+            <ul class="project-bullets">
+              <li>Multi-module Gradle isolation separating domain, data, and Compose UI</li>
+              <li>Encrypted local persistence designed for privacy-first financial tracking</li>
+            </ul>
+            <div>
+              <code>Kotlin</code><code>Compose</code><code>Clean Architecture</code><code>Multi-Module</code><code>Hilt</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 7. Core Technology Logos Grid -->
+    <h2>Core Technologies</h2>
+    <svg class="svg-block" viewBox="0 0 824 136" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Android Technologies">
+      <rect width="824" height="136" rx="8" fill="#07101F"/>
+      <rect x="0.5" y="0.5" width="823" height="135" rx="7.5" stroke="#182946"/>
+      <rect x="16" y="16" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <path d="M32 30H48L40 39L48 48H32V30Z" fill="#7F52FF"/>
+      <path d="M32 30H48L32 48V30Z" fill="#C711E1" fill-opacity="0.65"/>
+      <path d="M32 39L40 39L48 48H32V39Z" fill="#34D399" fill-opacity="0.85"/>
+      <text x="60" y="43" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Kotlin</text>
+
+      <rect x="218" y="16" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <polygon points="242,29 250,33.5 250,42.5 242,47 234,42.5 234,33.5" fill="#4285F4"/>
+      <polygon points="242,29 250,33.5 242,38 234,33.5" fill="#34D399"/>
+      <polygon points="242,34.5 246,36.8 246,41.2 242,43.5 238,41.2 238,36.8" fill="#07101F"/>
+      <text x="262" y="43" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Jetpack Compose</text>
+
+      <rect x="420" y="16" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <path d="M435 44C435 38.5 439.5 34 445 34C450.5 34 455 38.5 455 44H435Z" fill="#3DDC84"/>
+      <line x1="438.5" y1="31" x2="440.5" y2="35" stroke="#3DDC84" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="451.5" y1="31" x2="449.5" y2="35" stroke="#3DDC84" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="441" cy="40" r="1.1" fill="#07101F"/>
+      <circle cx="449" cy="40" r="1.1" fill="#07101F"/>
+      <text x="466" y="43" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Android SDK</text>
+
+      <rect x="622" y="16" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <path d="M636 42C639.5 34 644 34 646.5 39C649 44 653.5 44 657 36" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="657" cy="36" r="2" fill="#34D399"/>
+      <text x="668" y="43" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Coroutines &amp; Flow</text>
+
+      <rect x="16" y="74" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <ellipse cx="40" cy="90" rx="7.5" ry="2.8" stroke="#34D399" stroke-width="1.6"/>
+      <path d="M32.5 90V101C32.5 102.5 35.9 103.8 40 103.8C44.1 103.8 47.5 102.5 47.5 101V90" stroke="#34D399" stroke-width="1.6"/>
+      <text x="60" y="101" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Room &amp; WorkManager</text>
+
+      <rect x="218" y="74" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <polygon points="242,88 250,92.5 250,101.5 242,106 234,101.5 234,92.5" stroke="#34D399" stroke-width="1.6" fill="none"/>
+      <circle cx="242" cy="97" r="2.8" fill="#34D399"/>
+      <text x="262" y="101" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Hilt / Clean Arch</text>
+
+      <rect x="420" y="74" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <rect x="435" y="89" width="8" height="8" rx="1.5" stroke="#34D399" stroke-width="1.5"/>
+      <rect x="446" y="89" width="8" height="8" rx="1.5" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="440.5" y="99" width="8" height="8" rx="1.5" fill="#34D399" fill-opacity="0.85"/>
+      <text x="466" y="101" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">Gradle Multi-Module</text>
+
+      <rect x="622" y="74" width="186" height="46" rx="6" fill="#0B1526" stroke="#1A2B49"/>
+      <circle cx="640" cy="91" r="2.4" fill="#34D399"/>
+      <circle cx="640" cy="103" r="2.4" fill="#34D399"/>
+      <circle cx="651" cy="97" r="2.4" fill="#94A3B8"/>
+      <path d="M640 93.4V100.6M642.2 91.8L648.8 95.8" stroke="#64748B" stroke-width="1.5"/>
+      <text x="668" y="101" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">GitHub Actions CI</text>
+    </svg>
+
+    <!-- 8. Categorized Technical Expertise (10 Categories) -->
+    <h2>Technical Expertise</h2>
+    <table class="grid-2col">
+      <tbody>
+        <tr>
+          <td>
+            <span class="expertise-title">Core Languages &amp; Android Frameworks</span>
+            <code>Kotlin</code><code>Java</code><code>Android SDK</code><code>Jetpack Compose</code><code>Material 3</code><code>XML / Views</code>
+          </td>
+          <td>
+            <span class="expertise-title">Architecture &amp; Software Engineering</span>
+            <code>Clean Architecture</code><code>MVVM / MVI</code><code>Multi-Module Gradle</code><code>Hilt / Koin</code><code>SOLID</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="expertise-title">Concurrency &amp; Reactive Programming</span>
+            <code>Kotlin Coroutines</code><code>StateFlow</code><code>SharedFlow</code><code>Structured Concurrency</code>
+          </td>
+          <td>
+            <span class="expertise-title">Networking, Cloud &amp; Messaging</span>
+            <code>Retrofit</code><code>OkHttp</code><code>Ktor</code><code>REST APIs</code><code>Firebase / FCM</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="expertise-title">Data Management &amp; Offline-First Systems</span>
+            <code>Room</code><code>SQLite</code><code>DataStore</code><code>WorkManager</code><code>Local-First Sync</code>
+          </td>
+          <td>
+            <span class="expertise-title">Mobile Security</span>
+            <code>EncryptedSharedPreferences</code><code>Android Keystore</code><code>ProGuard / R8</code><code>Token Auth</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="expertise-title">Performance &amp; Reliability</span>
+            <code>Baseline Profiles</code><code>Startup Profiling</code><code>Memory Profiling</code><code>LeakCanary</code><code>Crashlytics</code>
+          </td>
+          <td>
+            <span class="expertise-title">Testing &amp; Software Quality</span>
+            <code>JUnit 5</code><code>MockK</code><code>Turbine</code><code>Compose UI Tests</code><code>Espresso</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="expertise-title">Development Tools &amp; DevOps</span>
+            <code>Android Studio</code><code>Gradle KTS</code><code>Git</code><code>GitHub Actions CI</code><code>Fastlane</code>
+          </td>
+          <td>
+            <span class="expertise-title">Methodologies &amp; Product Delivery</span>
+            <code>Agile / Scrum</code><code>Code Review</code><code>Play Console Releases</code><code>Mobile System Design</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 9. Engineering Specializations -->
+    <h2>Engineering Specializations</h2>
+    <table class="grid-2col">
+      <tbody>
+        <tr>
+          <td>
+            <span class="spec-title">Offline-First Systems</span>
+            <p class="spec-desc">Deterministic local persistence, optimistic UI updates, and conflict-resilient background synchronization.</p>
+          </td>
+          <td>
+            <span class="spec-title">Clean Architecture &amp; Modularization</span>
+            <p class="spec-desc">Decoupled Gradle feature modules with strict dependency inversion and testable domain boundaries.</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="spec-title">Jetpack Compose UI Systems</span>
+            <p class="spec-desc">Reusable design-system primitives, stable state hoisting, and smooth recomposition performance.</p>
+          </td>
+          <td>
+            <span class="spec-title">Mobile System Design</span>
+            <p class="spec-desc">End-to-end client architecture covering caching, startup latency, memory efficiency, and release reliability.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 10. Professional Contact Links -->
+    <div class="footer-bar">
+      <div>
+        <a href="#linkedin">LinkedIn</a> &nbsp;·&nbsp;
+        <a href="#portfolio">Portfolio</a> &nbsp;·&nbsp;
+        <a href="#resume">Resume</a> &nbsp;·&nbsp;
+        <a href="#contact">Contact</a>
+      </div>
+      <div>Shakiv Husain · Senior Android Engineer</div>
+    </div>
+  </article>
+</body>
+</html>
